@@ -14,8 +14,11 @@ interface AdvancementLevel {
     val level: Int
     val requiredExperience: Int
 
-    val description: (LoreBuilder.() -> Unit)?
-    fun buildLore(experience: AdvancementExperience): ObjectList<Component>
+    /** Builds the description of the level in the given language. */
+    val description: (LoreBuilder.(language: String) -> Unit)?
+
+    /** The lore of the level's menu item for [experience], with its texts in [language]. */
+    fun buildLore(experience: AdvancementExperience, language: String): ObjectList<Component>
 
     val rewards: @Unmodifiable ObjectList<LevelReward>
 

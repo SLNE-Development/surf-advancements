@@ -1,0 +1,43 @@
+# Texts of surf-advancements (English)
+
+# Level-up message in chat (every line starts with the info prefix, added by the code)
+advancements.level-up.banner: '<spacer>---------------</spacer><var><bold>LEVEL UP</bold></var><spacer>---------------</spacer>'
+advancements.level-up.reached: '<info>You reached level </info><var>{level}</var><info> in </info>{advancement}<info>!</info>'
+advancements.level-up.rewards: '<info>Rewards:</info>'
+advancements.level-up.reward: '<info>  - </info>{reward}'
+# Second line of the level-up toast, below the advancement name
+advancements.level-up.toast-level: '<info>Level </info><var>{level}</var>'
+
+# Action bar when a player gains experience
+advancements.experience.gained: '<spacer>»</spacer> {advancement} <spacer>‖</spacer> <success>+{amount} XP</success> <spacer>«</spacer>'
+
+# Advancement item in the overview menu
+advancements.item.level: '<key>Level: </key><var>{level}</var>'
+advancements.item.unavailable: '<error>This skill is currently unavailable</error>'
+
+# Level item lore
+advancements.level.experience: '<spacer>{current} / {max} XP</spacer>'
+advancements.level.rewards: '<primary><smallcaps>Rewards:</smallcaps></primary>'
+advancements.level.no-rewards: '<spacer><smallcaps>No rewards</smallcaps></spacer>'
+
+# Rewards
+advancements.reward.items: '<primary><smallcaps>Items:</smallcaps></primary>'
+advancements.reward.enchantments: '<spacer><smallcaps>Enchantments:</smallcaps></spacer>'
+advancements.reward.inventory-full: '<error-prefix/><error><bold>Your inventory is full!</bold> The rewards that did not fit into your inventory were dropped on the ground in front of you.</error>'
+
+# Menus
+advancements.menu.title: 'Advancements'
+advancements.menu.level: '<primary><smallcaps>Level {level}</smallcaps></primary>'
+advancements.menu.close: '<primary><smallcaps>Close</smallcaps></primary>'
+
+# /advancement <player>
+advancements.command.never-played: '<error-prefix/><error>That player has never played on this server.</error>'
+
+# Advancement "mining"
+advancements.mining.name: '<primary>Mining</primary>'
+advancements.mining.lore: '<spacer>Mine blocks to earn XP.</spacer>'
+advancements.mining.level-1: '<spacer>Start digging!</spacer>'
+advancements.mining.level-2: '<spacer>You know the basics.</spacer>'
+advancements.mining.level-3: '<spacer>The rock gives way to you.</spacer>'
+advancements.mining.level-4: '<spacer>Diamonds glitter in the dark.</spacer>'
+advancements.mining.level-5: '<spacer>The ultimate miner.</spacer>'

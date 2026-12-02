@@ -1,0 +1,43 @@
+# Texts of surf-advancements (German)
+
+# Level-up message in chat (every line starts with the info prefix, added by the code)
+advancements.level-up.banner: '<spacer>---------------</spacer><var><bold>LEVELUP</bold></var><spacer>---------------</spacer>'
+advancements.level-up.reached: '<info>Du hast Level </info><var>{level}</var><info> in </info>{advancement}<info> erreicht!</info>'
+advancements.level-up.rewards: '<info>Belohnungen:</info>'
+advancements.level-up.reward: '<info>  - </info>{reward}'
+# Second line of the level-up toast, below the advancement name
+advancements.level-up.toast-level: '<info>Level </info><var>{level}</var>'
+
+# Action bar when a player gains experience
+advancements.experience.gained: '<spacer>»</spacer> {advancement} <spacer>‖</spacer> <success>+{amount} XP</success> <spacer>«</spacer>'
+
+# Advancement item in the overview menu
+advancements.item.level: '<key>Level: </key><var>{level}</var>'
+advancements.item.unavailable: '<error>Diese Fähigkeit ist derzeit nicht verfügbar</error>'
+
+# Level item lore
+advancements.level.experience: '<spacer>{current} / {max} XP</spacer>'
+advancements.level.rewards: '<primary><smallcaps>Belohnungen:</smallcaps></primary>'
+advancements.level.no-rewards: '<spacer><smallcaps>Keine Belohnungen</smallcaps></spacer>'
+
+# Rewards
+advancements.reward.items: '<primary><smallcaps>Items:</smallcaps></primary>'
+advancements.reward.enchantments: '<spacer><smallcaps>Verzauberungen:</smallcaps></spacer>'
+advancements.reward.inventory-full: '<error-prefix/><error><bold>Dein Inventar ist voll!</bold> Die Belohnungen, die nicht in dein Inventar gelegt werden konnten, wurden auf den Boden vor dir fallen gelassen.</error>'
+
+# Menus
+advancements.menu.title: 'Advancements'
+advancements.menu.level: '<primary><smallcaps>Level {level}</smallcaps></primary>'
+advancements.menu.close: '<primary><smallcaps>Schliessen</smallcaps></primary>'
+
+# /advancement <player>
+advancements.command.never-played: '<error-prefix/><error>Der Spieler hat noch nie auf diesem Server gespielt.</error>'
+
+# Advancement "mining"
+advancements.mining.name: '<primary>Bergbau</primary>'
+advancements.mining.lore: '<spacer>Baue Blöcke ab, um XP zu verdienen.</spacer>'
+advancements.mining.level-1: '<spacer>Fang an zu graben!</spacer>'
+advancements.mining.level-2: '<spacer>Du kennst die Grundlagen.</spacer>'
+advancements.mining.level-3: '<spacer>Der Fels weicht dir.</spacer>'
+advancements.mining.level-4: '<spacer>Diamanten schimmern im Dunkel.</spacer>'
+advancements.mining.level-5: '<spacer>Der ultimative Bergmann.</spacer>'

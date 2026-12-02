@@ -1,9 +1,10 @@
 package dev.slne.surf.advancements.core.paper.advancements
 
 import com.google.auto.service.AutoService
-import dev.slne.surf.api.core.messages.adventure.buildText
 import dev.slne.surf.api.core.util.objectListOf
+import dev.slne.surf.api.paper.builder.LoreBuilder
 import dev.slne.surf.advancements.api.paper.advancements.ExampleAdvancement
+import dev.slne.surf.advancements.api.paper.i18n.AdvancementsI18n
 import dev.slne.surf.advancements.api.paper.level.AdvancementLevel
 import dev.slne.surf.advancements.api.paper.level.reward.rewards.LevelItemRewards
 import dev.slne.surf.advancements.core.paper.AbstractAdvancement
@@ -17,9 +18,9 @@ import org.bukkit.inventory.ItemType
 object ExampleAdvancementImpl : AbstractAdvancement(
     name = "mining",
     material = ItemType.IRON_PICKAXE,
-    displayName = buildText { primary("Bergbau") },
-    lore = {
-        line { spacer("Baue Blöcke ab, um XP zu verdienen.") }
+    displayName = { language -> AdvancementsI18n.translate(language, "mining.name") },
+    lore = { language ->
+        line { append(AdvancementsI18n.translate(language, "mining.lore")) }
     },
 ), ExampleAdvancement {
 
@@ -30,7 +31,7 @@ object ExampleAdvancementImpl : AbstractAdvancement(
             advancement = this,
             level = 1,
             requiredExperience = 0,
-            description = { line { spacer("Fang an zu graben!") } }
+            description = levelDescription(1)
         ),
 
         // Level 2 — Lehrling: 250 XP → 5× Iron Ingot
@@ -38,7 +39,7 @@ object ExampleAdvancementImpl : AbstractAdvancement(
             advancement = this,
             level = 2,
             requiredExperience = 250,
-            description = { line { spacer("Du kennst die Grundlagen.") } },
+            description = levelDescription(2),
             rewards = {
                 add(LevelItemRewards(objectListOf(ItemStack.of(Material.IRON_INGOT, 5))))
             }
@@ -49,7 +50,7 @@ object ExampleAdvancementImpl : AbstractAdvancement(
             advancement = this,
             level = 3,
             requiredExperience = 750,
-            description = { line { spacer("Der Fels weicht dir.") } },
+            description = levelDescription(3),
             rewards = {
                 add(
                     LevelItemRewards(
@@ -67,7 +68,7 @@ object ExampleAdvancementImpl : AbstractAdvancement(
             advancement = this,
             level = 4,
             requiredExperience = 2_000,
-            description = { line { spacer("Diamanten schimmern im Dunkel.") } },
+            description = levelDescription(4),
             rewards = {
                 add(LevelItemRewards(objectListOf(ItemStack.of(Material.DIAMOND, 2))))
             }
@@ -78,7 +79,7 @@ object ExampleAdvancementImpl : AbstractAdvancement(
             advancement = this,
             level = 5,
             requiredExperience = 5_000,
-            description = { line { spacer("Der ultimative Bergmann.") } },
+            description = levelDescription(5),
             rewards = {
                 add(
                     LevelItemRewards(
@@ -92,4 +93,8 @@ object ExampleAdvancementImpl : AbstractAdvancement(
             }
         )
     )
+
+    private fun levelDescription(level: Int): LoreBuilder.(String) -> Unit = { language ->
+        line { append(AdvancementsI18n.translate(language, "mining.level-$level")) }
+    }
 }

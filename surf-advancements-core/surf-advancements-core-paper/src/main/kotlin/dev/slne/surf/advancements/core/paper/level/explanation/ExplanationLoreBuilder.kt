@@ -2,20 +2,23 @@ package dev.slne.surf.advancements.core.paper.level.explanation
 
 import dev.slne.surf.api.paper.builder.LoreBuilder
 import dev.slne.surf.advancements.api.paper.experience.AdvancementExperience
+import dev.slne.surf.advancements.api.paper.i18n.AdvancementsI18n
 
 interface ExplanationLoreBuilder {
     fun LoreBuilder.buildExplanation(
         experience: AdvancementExperience,
         level: Int,
-        amountOfBars: Int
+        amountOfBars: Int,
+        language: String
     )
 
     fun LoreBuilder.appendExperienceLine(
         current: Int,
-        max: Int
+        max: Int,
+        language: String
     ) {
         line {
-            spacer("$current / $max XP")
+            append(AdvancementsI18n.translate(language, "level.experience", "current" to current, "max" to max))
         }
     }
 

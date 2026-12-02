@@ -6,11 +6,11 @@ import dev.jorel.commandapi.arguments.AsyncPlayerProfileArgument
 import dev.jorel.commandapi.kotlindsl.argument
 import dev.jorel.commandapi.kotlindsl.commandTree
 import dev.jorel.commandapi.kotlindsl.playerExecutor
-import dev.slne.surf.api.core.messages.adventure.sendText
 import dev.slne.surf.api.paper.command.executors.playerExecutorSuspend
 import dev.slne.surf.api.paper.command.util.awaitAsyncPlayerProfile
 import dev.slne.surf.api.paper.command.util.idOrThrow
 import dev.slne.surf.api.paper.inventory.framework.open
+import dev.slne.surf.advancements.api.paper.i18n.AdvancementsI18n
 import dev.slne.surf.advancements.api.paper.player.AdvancementPlayerManager
 import dev.slne.surf.advancements.paper.menu.advancementsView
 import dev.slne.surf.advancements.paper.plugin
@@ -43,10 +43,7 @@ fun advancementCommand() = commandTree("advancement") {
                 Bukkit.getOfflinePlayer(arguments.awaitAsyncPlayerProfile("target").idOrThrow())
 
             if (!target.hasPlayedBefore()) {
-                player.sendText {
-                    appendErrorPrefix()
-                    error("Der Spieler hat noch nie auf diesem Server gespielt.")
-                }
+                player.sendMessage(AdvancementsI18n.translate(player, "command.never-played"))
                 return@playerExecutorSuspend
             }
 

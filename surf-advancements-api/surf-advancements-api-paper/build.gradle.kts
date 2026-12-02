@@ -4,4 +4,5 @@ plugins {
 
 dependencies {
     api(projects.surfAdvancementsApi.surfAdvancementsApiCommon)
+    compileOnly(libs.surf.core.api.paper)
 }

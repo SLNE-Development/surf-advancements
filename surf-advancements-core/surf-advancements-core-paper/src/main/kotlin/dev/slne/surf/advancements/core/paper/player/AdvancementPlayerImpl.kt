@@ -2,13 +2,13 @@ package dev.slne.surf.advancements.core.paper.player
 
 import com.github.benmanes.caffeine.cache.Caffeine
 import com.sksamuel.aedile.core.expireAfterWrite
-import dev.slne.surf.api.core.messages.adventure.buildText
 import dev.slne.surf.api.core.messages.adventure.playSound
 import dev.slne.surf.api.core.util.freeze
 import dev.slne.surf.api.core.util.mutableObjectListOf
 import dev.slne.surf.api.paper.extensions.server
 import dev.slne.surf.advancements.api.paper.Advancement
 import dev.slne.surf.advancements.api.paper.experience.AdvancementExperience
+import dev.slne.surf.advancements.api.paper.i18n.AdvancementsI18n
 import dev.slne.surf.advancements.api.paper.manager.AdvancementManager
 import dev.slne.surf.advancements.api.paper.player.AdvancementPlayer
 import dev.slne.surf.advancements.core.paper.experience.AdvancementExperienceImpl
@@ -75,16 +75,16 @@ class AdvancementPlayerImpl(
         val newValue = cachedValue + amount
         pickUpCache.put(uuid to experience.advancement, newValue)
 
-        player?.sendActionBar(buildText {
-            spacer("»")
-            appendSpace()
-            append(experience.advancement.displayName)
-            appendSpace()
-            spacer("‖")
-            appendSpace()
-            success("+$newValue XP")
-            appendSpace()
-            spacer("«")
-        })
+        val player = player ?: return
+        val language = AdvancementsI18n.language(player)
+
+        player.sendActionBar(
+            AdvancementsI18n.translate(
+                language,
+                "experience.gained",
+                "advancement" to experience.advancement.displayName(language),
+                "amount" to newValue
+            )
+        )
     }
 }

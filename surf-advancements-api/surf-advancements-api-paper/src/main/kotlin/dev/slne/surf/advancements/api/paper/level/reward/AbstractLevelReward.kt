@@ -4,6 +4,8 @@ import dev.slne.surf.api.paper.builder.LoreBuilder
 import net.kyori.adventure.text.Component
 
 abstract class AbstractLevelReward(
-    override val displayName: Component,
-    override val description: LoreBuilder.() -> Unit
-) : LevelReward
+    private val displayName: (language: String) -> Component,
+    override val description: LoreBuilder.(language: String) -> Unit
+) : LevelReward {
+    override fun displayName(language: String) = displayName.invoke(language)
+}
