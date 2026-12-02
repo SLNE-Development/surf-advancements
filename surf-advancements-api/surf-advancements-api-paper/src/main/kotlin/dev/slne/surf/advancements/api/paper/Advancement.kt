@@ -15,14 +15,20 @@ import java.util.*
 
 interface Advancement : ComponentLike {
     val name: String
-    val displayName: Component
-    val lore: LoreBuilder.() -> Unit
     val material: ItemType
+
+    /** The name of the advancement in [language] (`de`, `en`). */
+    fun displayName(language: String): Component
+
+    /** Builds the lore of the advancement's menu item in the given language. */
+    val lore: LoreBuilder.(language: String) -> Unit
 
     val active: Boolean
 
     fun getLevels(): ObjectList<AdvancementLevel>
-    fun displayItemStack(progress: AdvancementExperience): ItemStack
+
+    /** The menu item of the advancement for [progress], with its texts in [language]. */
+    fun displayItemStack(progress: AdvancementExperience, language: String): ItemStack
 
     suspend fun awardLevelUpRewards(uuid: UUID, level: Int)
 

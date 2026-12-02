@@ -1,16 +1,13 @@
 package dev.slne.surf.advancements.api.paper.level.reward.rewards
 
-import dev.slne.surf.api.core.font.toSmallCaps
 import dev.slne.surf.api.core.messages.Colors
-import dev.slne.surf.api.core.messages.adventure.buildText
 import dev.slne.surf.api.core.messages.adventure.playSound
-import dev.slne.surf.api.core.messages.adventure.sendText
 import dev.slne.surf.api.core.util.mutableObjectListOf
 import dev.slne.surf.api.paper.builder.LoreBuilder
+import dev.slne.surf.advancements.api.paper.i18n.AdvancementsI18n
 import dev.slne.surf.advancements.api.paper.level.reward.AbstractLevelReward
 import it.unimi.dsi.fastutil.objects.ObjectList
 import net.kyori.adventure.sound.Sound
-import net.kyori.adventure.text.format.TextDecoration
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.EnchantmentStorageMeta
@@ -19,11 +16,9 @@ import org.bukkit.Sound as BukkitSound
 class LevelItemRewards(
     val itemStacks: ObjectList<ItemStack>
 ) : AbstractLevelReward(
-    displayName = buildText {
-        primary("Items:".toSmallCaps())
-    },
-    description = {
-        buildItemDescription(itemStacks)
+    displayName = { language -> AdvancementsI18n.translate(language, "reward.items") },
+    description = { language ->
+        buildItemDescription(itemStacks, language)
     }
 ) {
     override suspend fun grant(player: Player) {
@@ -46,12 +41,7 @@ class LevelItemRewards(
         }
 
         if (notAddedItemStacks.isNotEmpty()) {
-            player.sendText {
-                appendErrorPrefix()
-
-                error("Dein Inventar ist voll!", TextDecoration.BOLD)
-                error("Die Belohnungen, die nicht in dein Inventar gelegt werden konnten, wurden auf den Boden vor dir fallen gelassen.")
-            }
+            player.sendMessage(AdvancementsI18n.translate(player, "reward.inventory-full"))
 
             player.playSound(true) {
                 type(BukkitSound.ENTITY_VILLAGER_HURT)
@@ -62,11 +52,11 @@ class LevelItemRewards(
     }
 
     companion object {
-        private fun LoreBuilder.buildItemDescription(itemStacks: ObjectList<ItemStack>) {
-            itemStacks.forEach { buildItemStackDescription(it) }
+        private fun LoreBuilder.buildItemDescription(itemStacks: ObjectList<ItemStack>, language: String) {
+            itemStacks.forEach { buildItemStackDescription(it, language) }
         }
 
-        private fun LoreBuilder.buildItemStackDescription(itemStack: ItemStack) {
+        private fun LoreBuilder.buildItemStackDescription(itemStack: ItemStack, language: String) {
             val itemStackDisplayName = itemStack.displayName()
             val itemMeta = itemStack.itemMeta
             val lore = itemMeta.lore() ?: emptyList()
@@ -91,7 +81,7 @@ class LevelItemRewards(
                 if (enchantments.isNotEmpty()) {
                     line {
                         spacer("  - ")
-                        spacer("Verzauberungen:".toSmallCaps())
+                        append(AdvancementsI18n.translate(language, "reward.enchantments"))
                     }
 
                     line {

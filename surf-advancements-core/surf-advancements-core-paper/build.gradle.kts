@@ -12,4 +12,5 @@ surfMicroservice {
 dependencies {
     api(projects.surfAdvancementsCore.surfAdvancementsCoreCommon)
     api(projects.surfAdvancementsApi.surfAdvancementsApiPaper)
+    compileOnly(libs.surf.core.api.paper)
 }

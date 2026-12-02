@@ -2,7 +2,6 @@
 
 package dev.slne.surf.advancements.paper.menu
 
-import dev.slne.surf.api.core.font.toSmallCaps
 import dev.slne.surf.api.paper.builder.displayName
 import dev.slne.surf.api.paper.inventory.framework.dsl.layout
 import dev.slne.surf.api.paper.inventory.framework.dsl.onItemClick
@@ -14,7 +13,9 @@ import dev.slne.surf.api.paper.inventory.framework.view.settings.PaginationViewR
 import dev.slne.surf.api.paper.inventory.framework.view.state.get
 import dev.slne.surf.api.paper.inventory.framework.view.state.initialState
 import dev.slne.surf.advancements.api.paper.experience.AdvancementExperience
+import dev.slne.surf.advancements.api.paper.i18n.AdvancementsI18n
 import io.papermc.paper.datacomponent.DataComponentTypes
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
 
 val advancementView = paginatedSurfView("aaa") {
     val advancementExperienceState = initialState<AdvancementExperience>("advancement_progress")
@@ -31,13 +32,12 @@ val advancementView = paginatedSurfView("aaa") {
         elementFactory { context, builder, _, level ->
             val state = advancementExperienceState[context]
             val levelState = state.checkLevel(level.level)
+            val language = AdvancementsI18n.language(context.player)
 
             builder.withItem(levelState.itemType, level.level) {
-                displayName {
-                    primary("Level ${level.level}".toSmallCaps())
-                }
+                displayName(AdvancementsI18n.translate(language, "menu.level", "level" to level.level))
 
-                lore(level.buildLore(state))
+                lore(level.buildLore(state, language))
 
                 setData(DataComponentTypes.MAX_STACK_SIZE, state.advancement.getLevels().size.coerceAtLeast(1))
             }.onItemClick {
@@ -60,8 +60,11 @@ val advancementView = paginatedSurfView("aaa") {
     }
 
     onOpen {
+        val language = AdvancementsI18n.language(player)
+
         modifyContainer {
-            header(advancementExperienceState[this].advancement.name)
+            val displayName = advancementExperienceState[this].advancement.displayName(language)
+            header(PlainTextComponentSerializer.plainText().serialize(displayName))
         }
     }
 }

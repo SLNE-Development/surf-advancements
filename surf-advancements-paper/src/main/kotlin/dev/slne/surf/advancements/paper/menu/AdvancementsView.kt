@@ -1,6 +1,5 @@
 package dev.slne.surf.advancements.paper.menu
 
-import dev.slne.surf.api.core.font.toSmallCaps
 import dev.slne.surf.api.paper.builder.displayName
 import dev.slne.surf.api.paper.inventory.framework.dsl.layout
 import dev.slne.surf.api.paper.inventory.framework.dsl.layoutSlot
@@ -8,6 +7,7 @@ import dev.slne.surf.api.paper.inventory.framework.dsl.onItemClick
 import dev.slne.surf.api.paper.inventory.framework.dsl.openForPlayer
 import dev.slne.surf.api.paper.inventory.framework.view.*
 import dev.slne.surf.api.paper.inventory.framework.view.container.dsl.blockRow
+import dev.slne.surf.api.paper.inventory.framework.view.container.dsl.header
 import dev.slne.surf.api.paper.inventory.framework.view.icon.ViewIconColor
 import dev.slne.surf.api.paper.inventory.framework.view.icon.ViewIconType
 import dev.slne.surf.api.paper.inventory.framework.view.icon.viewIcon
@@ -15,12 +15,14 @@ import dev.slne.surf.api.paper.inventory.framework.view.state.get
 import dev.slne.surf.api.paper.inventory.framework.view.state.initialState
 import dev.slne.surf.advancements.api.paper.Advancement
 import dev.slne.surf.advancements.api.paper.experience.AdvancementExperience
+import dev.slne.surf.advancements.api.paper.i18n.AdvancementsI18n
 import dev.slne.surf.advancements.api.paper.manager.AdvancementManager
 import dev.slne.surf.advancements.api.paper.advancements.*
 import dev.slne.surf.advancements.core.paper.experience.AdvancementExperienceImpl
 import dev.slne.surf.advancements.paper.menu.utils.MenuHeads
 import it.unimi.dsi.fastutil.objects.ObjectList
 import me.devnatan.inventoryframework.context.RenderContext
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
 import org.bukkit.inventory.ItemStack
 import java.util.*
 import kotlin.reflect.KClass
@@ -69,7 +71,8 @@ val advancementsView = surfView("Advancements") {
                 }
 
         return advancementProgresWithAdvancement to advancementProgresWithAdvancement.advancement.displayItemStack(
-            advancementProgresWithAdvancement
+            advancementProgresWithAdvancement,
+            AdvancementsI18n.language(player)
         )
     }
 
@@ -86,21 +89,27 @@ val advancementsView = surfView("Advancements") {
             }
     }
 
+    onOpen {
+        val title = AdvancementsI18n.translate(AdvancementsI18n.language(player), "menu.title")
+
+        modifyContainer {
+            header(PlainTextComponentSerializer.plainText().serialize(title))
+        }
+    }
+
     onFirstRender {
+        val closeLabel = AdvancementsI18n.translate(AdvancementsI18n.language(player), "menu.close")
+
         layoutSlot('X') {
             withItem(MenuHeads.CROSS.apply {
-                displayName {
-                    primary("Schliessen".toSmallCaps())
-                }
+                displayName(closeLabel)
             })
         }
 
         renderSlot(ExampleAdvancement::class, 'M')
 
         layoutSlot('X', viewIcon(ViewIconType.CROSS, ViewIconColor.RED) {
-            displayName {
-                primary("Schliessen".toSmallCaps())
-            }
+            displayName(closeLabel)
         }).onItemClick {
             closeForPlayer()
         }

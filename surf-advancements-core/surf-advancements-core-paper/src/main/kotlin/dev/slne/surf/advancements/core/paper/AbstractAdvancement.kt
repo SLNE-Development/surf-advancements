@@ -16,6 +16,7 @@ import dev.slne.surf.advancements.api.common.InternalAdvancementApi
 import dev.slne.surf.advancements.api.paper.Advancement
 import dev.slne.surf.advancements.api.paper.AdvancementInstance
 import dev.slne.surf.advancements.api.paper.experience.AdvancementExperience
+import dev.slne.surf.advancements.api.paper.i18n.AdvancementsI18n
 import dev.slne.surf.advancements.api.paper.level.AdvancementLevel
 import dev.slne.surf.api.paper.nms.NmsUseWithCaution
 import dev.slne.surf.api.paper.nms.SurfPaperNmsBridge
@@ -27,7 +28,6 @@ import it.unimi.dsi.fastutil.objects.ObjectList
 import kotlinx.coroutines.withContext
 import net.kyori.adventure.sound.Sound
 import net.kyori.adventure.text.Component
-import net.kyori.adventure.text.format.TextDecoration
 import org.bukkit.event.Listener
 import org.bukkit.inventory.ItemType
 import java.util.*
@@ -36,8 +36,8 @@ import java.util.*
 abstract class AbstractAdvancement(
     override val name: String,
     override val material: ItemType,
-    override val displayName: Component,
-    override val lore: LoreBuilder.() -> Unit,
+    private val displayName: (language: String) -> Component,
+    override val lore: LoreBuilder.(language: String) -> Unit,
     override val active: Boolean = true,
     listeners: ObjectList<Listener> = objectListOf(),
 ) : Advancement {
@@ -54,39 +54,46 @@ abstract class AbstractAdvancement(
         val player = server.getPlayer(uuid) ?: return
         val levelRewards = getLevels().firstOrNull { it.level == level }?.rewards ?: objectListOf()
 
+        val language = AdvancementsI18n.language(player)
+        val displayName = displayName(language)
+
         player.sendText {
             appendInfoPrefix()
-            spacer("-".repeat(15))
-            variableValue("LEVELUP", TextDecoration.BOLD)
-            spacer("-".repeat(15))
+            append(AdvancementsI18n.translate(language, "level-up.banner"))
 
             appendNewInfoPrefixedLine()
 
             appendNewInfoPrefixedLine()
-            info("Du hast Level ")
-            variableValue(level)
-            info(" in ")
-            append(displayName)
-            info(" erreicht!")
+            append(
+                AdvancementsI18n.translate(
+                    language,
+                    "level-up.reached",
+                    "level" to level,
+                    "advancement" to displayName
+                )
+            )
 
             if (levelRewards.isNotEmpty()) {
                 appendNewInfoPrefixedLine()
                 appendNewInfoPrefixedLine()
-                info("Belohnungen:")
+                append(AdvancementsI18n.translate(language, "level-up.rewards"))
 
                 levelRewards.forEach { reward ->
                     appendNewInfoPrefixedLine()
-                    info("  - ")
-                    append(reward.displayName)
+                    append(
+                        AdvancementsI18n.translate(
+                            language,
+                            "level-up.reward",
+                            "reward" to reward.displayName(language)
+                        )
+                    )
                 }
             }
 
             appendNewInfoPrefixedLine()
 
             appendNewInfoPrefixedLine()
-            spacer("-".repeat(15))
-            variableValue("LEVELUP", TextDecoration.BOLD)
-            spacer("-".repeat(15))
+            append(AdvancementsI18n.translate(language, "level-up.banner"))
         }
 
         player.playSound(true) {
@@ -113,8 +120,7 @@ abstract class AbstractAdvancement(
             title {
                 append(displayName)
                 appendNewline()
-                info("Level ")
-                variableValue(level)
+                append(AdvancementsI18n.translate(language, "level-up.toast-level", "level" to level))
             }
 
             frame(AdvancementDisplay.Frame.TASK)
@@ -134,24 +140,25 @@ abstract class AbstractAdvancement(
 
     override fun getLevels(): ObjectList<AdvancementLevel> = getExtraLevels()
 
-    override fun displayItemStack(progress: AdvancementExperience) = buildItem(material) {
-        displayName(displayName)
+    override fun displayName(language: String) = displayName.invoke(language)
+
+    override fun displayItemStack(progress: AdvancementExperience, language: String) = buildItem(material) {
+        displayName(this@AbstractAdvancement.displayName(language))
 
         val currentLevel = progress.currentLevel
 
         buildLore {
-            this@AbstractAdvancement.lore(this)
+            this@AbstractAdvancement.lore(this, language)
             emptyLine()
 
             line {
-                variableKey("Level: ")
-                variableValue(currentLevel)
+                append(AdvancementsI18n.translate(language, "item.level", "level" to currentLevel))
             }
 
             if (!active) {
                 emptyLine()
                 line {
-                    error("Diese Fähigkeit ist derzeit nicht verfügbar")
+                    append(AdvancementsI18n.translate(language, "item.unavailable"))
                 }
             }
         }
@@ -161,5 +168,5 @@ abstract class AbstractAdvancement(
         _listeners.forEach { it.register() }
     }
 
-    override fun asComponent() = displayName
+    override fun asComponent() = displayName(AdvancementsI18n.DEFAULT_LANGUAGE)
 }
